@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
+            $table->enum('status', ['pending', 'shipped', 'delivered'])->default('pending');
+            $table->decimal('total_cost', 10, 2);
             $table->timestamps();
         });
     }
