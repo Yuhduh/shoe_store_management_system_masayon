@@ -20,8 +20,14 @@
                 </div>
 
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('menu')" :active="request()->routeIs('menu')">
-                        {{ __('Menu') }}
+                    <x-nav-link :href="route('shoe')" :active="request()->routeIs('shoe')">
+                        {{ __('Shoes') }}
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('customer')" :active="request()->routeIs('customer')">
+                        {{ __('Customers') }}
                     </x-nav-link>
                 </div>
                 

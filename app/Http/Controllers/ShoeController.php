@@ -3,63 +3,58 @@
 namespace App\Http\Controllers;
 
 use App\Models\shoe;
-use Illuminate\Http\Request;
 
 class ShoeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $shoes = shoe::all();
+        return view('shoe', compact('shoes'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store()
     {
-        //
+        shoe::create([
+            'shoe_name' => request('shoe_name'),
+            'brand' => request('brand'),
+            'category' => request('category'),
+            'size' => request('size'),
+            'color' => request('color'),
+            'stock_quantity' => request('stock_quantity'),
+            'price' => request('price'),
+            'description' => request('description'),
+        ]);
+
+        return redirect()->route('shoes.index')->with('Success', 'Shoe created successfully.');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function edit($id)
     {
-        //
+        $shoe = shoe::findOrFail($id);
+        return view('shoe-edit', compact('shoe'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(shoe $shoe)
+    public function update($id)
     {
-        //
+        $shoe = shoe::findOrFail($id);
+        $shoe->update([
+            'shoe_name' => request('shoe_name'),
+            'brand' => request('brand'),
+            'category' => request('category'),
+            'size' => request('size'),
+            'color' => request('color'),
+            'stock_quantity' => request('stock_quantity'),
+            'price' => request('price'),
+            'description' => request('description'),
+        ]);
+
+        return redirect()->route('shoes.index')->with('Success', 'Shoe updated successfully.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(shoe $shoe)
+    public function destroy($id)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, shoe $shoe)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(shoe $shoe)
-    {
-        //
+        $shoe = shoe::findOrFail($id);
+        $shoe->delete();
+        return redirect()->route('shoes.index')->with('Success', 'Shoe deleted successfully.');
     }
 }
